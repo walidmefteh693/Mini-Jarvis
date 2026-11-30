@@ -15,7 +15,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm install
-            - name: Prepare web files
+      - name: Prepare web files
         run: mkdir -p www && cp -n index.html www/index.html || true
       - run: npx cap add android
       - name: Allow exact alarms
