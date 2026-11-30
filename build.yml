@@ -19,6 +19,8 @@ jobs:
       - name: Allow exact alarms
         run: sed -i 's#</manifest>#    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>\n</manifest>#' android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
+      - name: Use fixed signing key
+        run: mkdir -p ~/.android && base64 -d debug.keystore.b64 > ~/.android/debug.keystore
       - run: cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
